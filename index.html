@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head><link rel="stylesheet" href="./src/style.css"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#071412"><meta name="author" content="Atlas AI Labs"><title>Operation Silent Night — Christmas 2026</title></head>
+<!-- Relé 1969. La ruta de vuelta es /usr/solstice. Prueba uname en la terminal. -->
+<body>
+<header><a class="brand" href="#stage"><span aria-hidden="true">✶</span> ATLAS AI LABS</a><div class="settings"><button id="sound" aria-pressed="false">Sonido</button><button id="motion" aria-pressed="false">Movimiento reducido</button><button id="low" aria-pressed="false">Rendimiento reducido</button></div></header>
+<main>
+<section id="stage" aria-label="Visualización del relé polar">
+<canvas id="scene" aria-label="Árbol tridimensional de caracteres" role="img"></canvas><canvas id="rain" aria-hidden="true"></canvas>
+<div class="coordinates" aria-hidden="true">90° 00′ 00″ N<br>RECEPTOR / 2026</div>
+<div class="hero"><p class="eyebrow"><span></span> TRANSMISIÓN CLASIFICADA · POLO NORTE</p><h1><small>OPERATION</small> SILENT<br>NIGHT<span>.</span></h1><p class="sub">La señal llegó en cinco fragmentos.<br>Reconstruye el mensaje antes del amanecer polar.</p><div class="actions"><button class="primary" id="start">Iniciar operación ↗</button><button id="direct">Ver felicitación</button></div></div>
+<section id="finale" hidden aria-labelledby="final-title"><p class="eyebrow" id="final-mode"></p><h2 id="final-title" tabindex="-1">Merry Christmas.</h2><blockquote id="greeting"></blockquote><p>Atlas AI Labs — Christmas 2026.</p><p id="tali-signature" class="signature">De parte de Tali, ¡Feliz Navidad!</p><button id="back">Volver al relé</button></section><div class="view-tools"><button id="left" aria-label="Girar árbol a la izquierda">←</button><button id="right" aria-label="Girar árbol a la derecha">→</button></div>
+<div id="boot" hidden><pre id="boot-text"></pre><button id="skip">Omitir arranque</button></div>
+</section>
+<div class="status"><span><i></i> <span id="signal">RELÉ EN ESPERA</span></span><span id="count">00 / 05 FRAGMENTOS</span><span>CHRISTMAS 2026</span></div>
+<section id="operation" hidden>
+<div class="panel"><p class="eyebrow">DOSSIER / NODO POLAR</p><h2 tabindex="-1" id="challenge-title">Fragmentos</h2><label for="difficulty">Nivel de asistencia</label> <select id="difficulty"><option value="normal">Operador</option><option value="easy">Cadete</option><option value="hard">Criptógrafo</option></select><div id="visual-progress" aria-hidden="true"></div><nav id="fragments" aria-label="Fragmentos"></nav><p id="brief"></p><pre id="data"></pre><div id="links"></div><form id="answer"><label for="response">Respuesta del fragmento</label><div class="input-row"><input id="response" required autocomplete="off" spellcheck="false"><button class="primary">Verificar</button></div></form><button id="hint">Mostrar pista</button><p id="feedback" role="status"></p><ol id="recovered" aria-label="Texto recuperado"></ol></div>
+<div class="panel"><p class="eyebrow">CONSOLA / SESIÓN LOCAL</p><h2>Terminal</h2><pre id="log" role="log" tabindex="0">ATLAS shell 0.26
+Escribe help para consultar los comandos.</pre><form id="terminal"><label for="command">Comando</label><div class="input-row"><input id="command" autocomplete="off" spellcheck="false" placeholder="help"><button>Enviar</button></div></form></div>
+</section>
+
+</main>
+<footer>ATLAS AI LABS <span>ESTACIÓN POLAR / 2026</span><a id="dossier-link" href="./dossier.html">Dossier creativo ↗</a></footer>
+<dialog id="rex-arcade" aria-labelledby="rex-title"><div class="arcade-head"><h2 id="rex-title">REX-26</h2><form method="dialog"><button>Cerrar</button></form></div><canvas width="640" height="206" aria-label="Pista del relé y dinosaurio con gorro navideño y gafas" role="img"></canvas><p id="rex-status" aria-live="polite"></p><button class="primary" id="rex-jump">Empezar</button></dialog><script type="module" src="/src/main.ts"></script>
+</body></html>
