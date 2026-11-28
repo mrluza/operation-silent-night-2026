@@ -1,11 +1,17 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {advance,jump,newRun,track} from '../src/rex.mjs';
-import {command} from '../src/mission.mjs';
+import {command,isRexCommand} from '../src/mission.mjs';
 
 test('el comando secreto identifica a REX-26', () => {
   assert.match(command('  TrEx ',0),/REX-26/);
-  assert.doesNotMatch(command('help',0),/trex/i);
+  assert.match(command('help',0),/huella.*dino/i);
+  for(const alias of ['dino','  TrEx  ','/DINO']) {
+    assert.ok(isRexCommand(alias));
+    assert.match(command(alias,0),/REX-26/);
+  }
+  assert.equal(isRexCommand('dinosaurs'),false);
+  assert.equal(command('version',0,'v1.1.0 · build abcd'),'ATLAS shell v1.1.0 · build abcd');
 });
 test('la colisión detiene el juego y reintentar reinicia el estado', () => {
   const run=newRun();

@@ -1,5 +1,7 @@
+import {buildLabel} from './build-info.mjs';
+import {initVisitor} from './visitor.js';
 import {initArcade} from './arcade.js';
-import {boot,challenges,command,greeting,messages,verify} from './mission.mjs';
+import {boot,challenges,command,commandName,greeting,isRexCommand,messages,verify} from './mission.mjs';
 import {PolarScene} from './scene.js';
 import {Sound} from './audio.js';
 declare const embeddedAssets: Record<string,string> | undefined;
@@ -10,12 +12,18 @@ const settings = {motion:motionPreference.matches,low:false};
 const scene = new PolarScene(el<HTMLCanvasElement>('scene'),el<HTMLCanvasElement>('rain'));
 const sound = new Sound();
 const openArcade=initArcade(el<HTMLDialogElement>('rex-arcade'));
-let progress = 0, selected = 0, hintIndex = 0, intro = false, sequence = 0;
+const visitor=initVisitor(el<HTMLButtonElement>("rex-visitor"),openArcade,()=>settings.motion);
+const progressKey="silent-night.progress";
+let savedProgress=0;
+try { const value=Number(localStorage.getItem(progressKey)); if(Number.isInteger(value)&&value>=0&&value<=challenges.length)savedProgress=value; } catch {}
+el("shell-build").textContent=buildLabel;
+let progress = savedProgress, selected = 0, hintIndex = 0, intro = false, sequence = 0;
 const feedback = el('feedback');
 const input = el<HTMLInputElement>('response');
 const operation = el('operation');
 const difficulty = el<HTMLSelectElement>('difficulty');
 const log = el('log');
+if(progress) {scene.reveal(progress);el('count').textContent=String(progress).padStart(2,'0')+' / 05 FRAGMENTOS';}
 
 function moveTo(target:HTMLElement) {
   target.focus({preventScroll:true});
@@ -152,8 +160,10 @@ el('answer').onsubmit=event=>{
   event.preventDefault();
   if(selected!==progress)return;
   if(!verify(selected,input.value)){feedback.textContent='La baliza no coincide. Revisa la evidencia.';return;}
-  progress++;scene.reveal(progress);sound.terminal();
-  if(progress===challenges.length){select(4);finale(false);return;}
+  progress++;
+  try {localStorage.setItem(progressKey,String(progress));} catch {}
+  scene.reveal(progress);sound.terminal();
+  if(progress===challenges.length){select(4);finale(false);visitor.celebrate();return;}
   select(progress);
   feedback.textContent='Fragmento '+progress+' recuperado.'+(difficulty.value==='easy'?' '+challenges[selected].hints[0]:'');
   moveTo(el('challenge-title'));
@@ -163,8 +173,8 @@ el('terminal').onsubmit=event=>{
   const field=el<HTMLInputElement>('command'), raw=field.value.trim();
   if(!raw)return;
   field.value='';sound.terminal();
-  if(raw.toLowerCase()==='trex')openArcade();
-  if(raw.toLowerCase()==='clear'){log.textContent='';return;}
-  log.textContent=((log.textContent??'')+'\n$ '+raw+'\n'+command(raw,progress)).slice(-12000);
+  if(isRexCommand(raw))openArcade();
+  if(commandName(raw)==='clear'){log.textContent='';return;}
+  log.textContent=((log.textContent??'')+'\n$ '+raw+'\n'+command(raw,progress,buildLabel)).slice(-12000);
   log.scrollTop=log.scrollHeight;
 };

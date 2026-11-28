@@ -40,3 +40,17 @@ header,footer{padding:1.1rem clamp(1rem,5vw,4.75rem);display:flex;align-items:ce
   #stage.final-view{min-height:clamp(690px,94svh,870px)}
   #stage #finale{padding-bottom:1.25rem}
 }
+.relay-footprint{color:var(--muted);font:.74rem/1.55 var(--mono)}
+#rex-visitor{position:fixed;z-index:8;right:max(1rem,env(safe-area-inset-right));bottom:max(.75rem,env(safe-area-inset-bottom));width:76px;height:56px;padding:0;border:1px solid transparent;border-radius:10px;background:#071612cd;touch-action:manipulation}
+#rex-visitor:hover,#rex-visitor:focus-visible{border-color:var(--mint)}
+#rex-visitor canvas{position:static;display:block;width:76px;height:56px;image-rendering:pixelated;pointer-events:none}
+#rex-visitor span{position:absolute;right:0;top:-12px;color:var(--gold);opacity:0;pointer-events:none}
+#rex-visitor[data-mode=walk]{animation:rex-cross 10s linear both}
+#rex-visitor[data-mode=react] canvas{animation:rex-hop .24s ease-out}
+#rex-visitor[data-mode=party]{border-color:var(--gold);box-shadow:0 0 18px #f6cc8750}
+#rex-visitor[data-mode=party] canvas{animation:rex-hop .63s ease-out 5}
+#rex-visitor[data-mode=party] span,#rex-visitor[data-mode=react] span{opacity:1;animation:rex-spark .63s ease-out 5}
+@keyframes rex-cross{from{translate:calc(-100vw + 4rem) 0}to{translate:0 0}}
+@keyframes rex-hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-15px)}}
+@keyframes rex-spark{0%{transform:translate(-16px,10px) scale(.5);opacity:0}45%{opacity:1}100%{transform:translate(2px,-11px) scale(1.4);opacity:0}}
+@media(max-width:480px){#rex-visitor{right:max(.55rem,env(safe-area-inset-right));bottom:max(.55rem,env(safe-area-inset-bottom))}}

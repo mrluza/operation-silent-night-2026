@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {buildLabel} from './scripts/build-id.mjs';
 import {createInterface} from 'node:readline';
 import {setTimeout as delay} from 'node:timers/promises';
 import {fileURLToPath} from 'node:url';
@@ -24,12 +25,15 @@ async function finish(){
   }else console.log(tree(5));
   console.log('\n'+greeting.join('\n\n')+'\n\nAtlas AI Labs — Christmas 2026.');
 }
-if(flags.has('--help')){
+if(flags.has('--version')){
+  console.log('ATLAS shell '+buildLabel);
+}else if(flags.has('--help')){
   console.log('node terminal.mjs [--direct] [--reduced-motion] [--low] [--easy | --hard]\nDurante la misión: help, hint, submit RESPUESTA, status, direct, quit.');
 }else if(flags.has('--direct')){
   await finish();
 }else{
   for(const line of boot){console.log(line);if(motion)await delay(low?70:145);}
+  console.log('\nATLAS shell '+buildLabel);
   console.log('\nOPERATION SILENT NIGHT — Christmas 2026\nhelp · hint · submit RESPUESTA · status · direct · quit');
   const cli=createInterface({input:process.stdin,output:process.stdout,terminal:Boolean(process.stdin.isTTY),prompt:'relay> '});
   let index=0, h=0;
@@ -55,8 +59,8 @@ if(flags.has('--help')){
       console.log(level==='hard'?'Pistas desactivadas en Criptógrafo.':challenges[index].hints[h++]??'Todas las pistas han sido mostradas.');
     }else if(name==='status')console.log(index+'/5\n'+messages.slice(0,index).join('\n'));
     else if(name==='clear'&&process.stdout.isTTY)console.log('\x1b[2J\x1b[H');
-    else if(name==='help')console.log('hint · submit RESPUESTA · status · direct · quit\n'+command(raw,index));
-    else console.log(command(raw,index));
+    else if(name==='help')console.log('hint · submit RESPUESTA · status · direct · quit\n'+command(raw,index,buildLabel));
+    else console.log(command(raw,index,buildLabel));
     cli.prompt();
   }
   cli.close();

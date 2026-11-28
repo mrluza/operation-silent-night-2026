@@ -6,7 +6,7 @@
 
 - **Web sin instalación.** Abre `Silent-Night.html` en un navegador. Incluye los recursos de los retos y el sintetizador en el propio archivo. Usa **Iniciar operación** para jugar o **Ver felicitación** para acceder al final.
 - **Terminal de Windows o Linux.** Con Node.js 24 o posterior, abre la carpeta del proyecto y ejecuta `node terminal.mjs`. Ejecuta `node terminal.mjs --help` para ver las opciones. Puedes responder con `submit PALABRA`, pedir una pista con `hint` o abrir la felicitación con `direct`. Los archivos de los retos se anuncian con sus rutas.
-- **Accesibilidad.** La versión web admite teclado, controles de giro, arrastre con ratón y gestos táctiles. Empieza en silencio y respeta la preferencia de movimiento reducido. Los ajustes permanecen durante la página. El progreso dura lo que dura la partida en la pestaña.
+- **Accesibilidad.** La versión web admite teclado, controles de giro, arrastre con ratón y gestos táctiles. Empieza en silencio y respeta la preferencia de movimiento reducido. Los ajustes permanecen durante la página. El progreso se guarda en ese navegador si permite almacenamiento local.
 - **Wireshark.** Abre `public/recursos/relay.pcap` como archivo existente. También se incluye un volcado hexadecimal accesible. Para inspeccionar los valores de la postal en la terminal puedes usar `node scripts/postal-values.mjs`.
 
 ## Desarrollo
@@ -41,4 +41,6 @@ La aplicación utiliza archivos locales y memoria de sesión en JavaScript. La c
 
 ## REX-26
 
-En la consola web, escribe `trex` para abrir el minijuego. Usa Espacio, toca la pista o pulsa el botón para saltar. Lleva la baliza hasta el final y vuelve al relé sin perder el progreso de la misión.
+En la consola web, escribe `trex` o `dino` para abrir el minijuego. Usa Espacio, toca la pista o pulsa el botón para saltar. Lleva la baliza hasta el final y vuelve al relé sin perder el progreso de la misión.
+
+El comando `version` muestra la versión y el identificador de la compilación. En Node.js también puedes usar `node terminal.mjs --version`.

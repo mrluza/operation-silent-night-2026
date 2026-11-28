@@ -18,6 +18,15 @@ const sprite = [
 ];
 const palette:Record<string,string>={R:'#f46c72',W:'#fff0d8',G:'#87e6b1',K:'#10201a',P:'#aa8bff'};
 
+export function drawRex(ctx:CanvasRenderingContext2D,left:number,floor:number,scale:number,stride=0){
+  sprite.forEach((row,y)=>Array.from(row).forEach((pixel,x)=>{
+    if(!palette[pixel])return;
+    const step=y>=12?stride*(x<6?-1:1):0;
+    ctx.fillStyle=palette[pixel];
+    ctx.fillRect(left+x*scale,floor-(sprite.length-y)*scale+step,scale,scale);
+  }));
+}
+
 export function initArcade(dialog:HTMLDialogElement) {
   const canvas=dialog.querySelector('canvas')!;
   const ctx=canvas.getContext('2d')!;
@@ -35,12 +44,8 @@ export function initArcade(dialog:HTMLDialogElement) {
       ctx.fillStyle='#cc7cff';ctx.fillRect(gate.x,track.floor-gate.height,gate.width,gate.height);
       ctx.fillStyle='#352143';ctx.fillRect(gate.x+4,track.floor-gate.height+5,gate.width-8,gate.height-5);
     }
-    sprite.forEach((row,y)=>Array.from(row).forEach((pixel,x)=>{
-      if(!palette[pixel])return;
-      const stride=playing&&run.y===0&&y>=12?(Math.floor(run.time*12)%2===0?0:(x<6?-2:2)):0;
-      ctx.fillStyle=palette[pixel];
-      ctx.fillRect(track.player+x*2.8,track.floor-run.y-(sprite.length-y)*3+stride,2.8,3);
-    }));
+    const stride=playing&&run.y===0?(Math.floor(run.time*12)%2?2:0):0;
+    drawRex(ctx,track.player,track.floor-run.y,3,stride);
     ctx.font='bold 13px monospace';ctx.fillStyle='#9df6c4';
     ctx.fillText('BALIZA · '+Math.min(100,Math.floor(run.time/16*100))+' %',18,23);
   }
