@@ -33,10 +33,13 @@ export function decrypt(cipher, key) {
   if (!/^[A-Z]+$/.test(cipher) || !/^[A-Z]+$/.test(key)) return 'Usa dos palabras de A a Z.';
   return Array.from(cipher, (letter, i) => alphabet[(alphabet.indexOf(letter) - alphabet.indexOf(key[i % key.length]) + 26) % 26]).join('');
 }
-export function command(raw, progress) {
+export const commandName = raw => (raw.trim().split(/\s+/)[0] ?? "").replace(/^\//,"").toLowerCase();
+export function isRexCommand(raw) {return ["trex","dino"].includes(commandName(raw));}
+export function command(raw, progress, build = "") {
   const [name = '', ...args] = raw.trim().split(/\s+/);
-  switch (name.toLowerCase()) {
-    case 'help': return 'help · connect · whoami · santa · christmas · hex BYTES · b64 TEXTO · decrypt CIFRA CLAVE · clear';
+  switch (commandName(name)) {
+    case 'help': return 'help · connect · whoami · santa · christmas · hex BYTES · b64 TEXTO · decrypt CIFRA CLAVE · clear · version\nHuella de mantenimiento detectada. Prueba dino.';
+    case 'version': case 'build': return 'ATLAS shell '+build;
     case 'connect': return 'Relé polar conectado en la simulación. Canal RX local.';
     case 'whoami': return 'operator@boreal · UID 1225 · Atlas AI Labs';
     case 'santa': return '01001000 01001111 00100000 01001000 01001111\n... --- ... / .--. --- .-.. .- .-.';
@@ -50,7 +53,7 @@ export function command(raw, progress) {
     case 'b64':
       try { return new TextDecoder().decode(Uint8Array.from(atob(args.join('')), c => c.charCodeAt(0))); }
       catch { return 'Base64 no válido.'; }
-    case 'trex': return 'REX-26 / baliza de mantenimiento localizada. El minijuego está disponible en la consola web.';
+    case 'trex': case 'dino': return 'REX-26 / baliza de mantenimiento localizada. El minijuego está disponible en la consola web.';
     case 'uname': return 'Boreal UNIX / 1969 · /usr/solstice';
     case 'linux': return '1991 / Freax llamó a la puerta del relé.';
     case 'caesar': return 'URWDWH / Una rotación de tres posiciones.';

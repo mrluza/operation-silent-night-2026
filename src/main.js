@@ -1,7 +1,9 @@
-import { initArcade } from './arcade.js';
-import { boot, challenges, command, greeting, messages, verify } from './mission.mjs';
-import { PolarScene } from './scene.js';
-import { Sound } from './audio.js';
+import { buildLabel } from './build-info.mjs?v=b7e494af34c7';
+import { initVisitor } from './visitor.js?v=b7e494af34c7';
+import { initArcade } from './arcade.js?v=b7e494af34c7';
+import { boot, challenges, command, commandName, greeting, isRexCommand, messages, verify } from './mission.mjs?v=b7e494af34c7';
+import { PolarScene } from './scene.js?v=b7e494af34c7';
+import { Sound } from './audio.js?v=b7e494af34c7';
 const resource = (file)=>typeof embeddedAssets !== 'undefined' && embeddedAssets ? embeddedAssets[file] : './recursos/' + file;
 const el = (id)=>document.getElementById(id);
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,12 +14,24 @@ const settings = {
 const scene = new PolarScene(el('scene'), el('rain'));
 const sound = new Sound();
 const openArcade = initArcade(el('rex-arcade'));
-let progress = 0, selected = 0, hintIndex = 0, intro = false, sequence = 0;
+const visitor = initVisitor(el("rex-visitor"), openArcade, ()=>settings.motion);
+const progressKey = "silent-night.progress";
+let savedProgress = 0;
+try {
+    const value = Number(localStorage.getItem(progressKey));
+    if (Number.isInteger(value) && value >= 0 && value <= challenges.length) savedProgress = value;
+} catch  {}
+el("shell-build").textContent = buildLabel;
+let progress = savedProgress, selected = 0, hintIndex = 0, intro = false, sequence = 0;
 const feedback = el('feedback');
 const input = el('response');
 const operation = el('operation');
 const difficulty = el('difficulty');
 const log = el('log');
+if (progress) {
+    scene.reveal(progress);
+    el('count').textContent = String(progress).padStart(2, '0') + ' / 05 FRAGMENTOS';
+}
 function moveTo(target) {
     target.focus({
         preventScroll: true
@@ -257,11 +271,15 @@ el('answer').onsubmit = (event)=>{
         return;
     }
     progress++;
+    try {
+        localStorage.setItem(progressKey, String(progress));
+    } catch  {}
     scene.reveal(progress);
     sound.terminal();
     if (progress === challenges.length) {
         select(4);
         finale(false);
+        visitor.celebrate();
         return;
     }
     select(progress);
@@ -274,11 +292,11 @@ el('terminal').onsubmit = (event)=>{
     if (!raw) return;
     field.value = '';
     sound.terminal();
-    if (raw.toLowerCase() === 'trex') openArcade();
-    if (raw.toLowerCase() === 'clear') {
+    if (isRexCommand(raw)) openArcade();
+    if (commandName(raw) === 'clear') {
         log.textContent = '';
         return;
     }
-    log.textContent = ((log.textContent ?? '') + '\n$ ' + raw + '\n' + command(raw, progress)).slice(-12000);
+    log.textContent = ((log.textContent ?? '') + '\n$ ' + raw + '\n' + command(raw, progress, buildLabel)).slice(-12000);
     log.scrollTop = log.scrollHeight;
 };
