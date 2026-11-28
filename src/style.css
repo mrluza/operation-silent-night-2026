@@ -54,3 +54,4 @@ header,footer{padding:1.1rem clamp(1rem,5vw,4.75rem);display:flex;align-items:ce
 @keyframes rex-hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-15px)}}
 @keyframes rex-spark{0%{transform:translate(-16px,10px) scale(.5);opacity:0}45%{opacity:1}100%{transform:translate(2px,-11px) scale(1.4);opacity:0}}
 @media(max-width:480px){#rex-visitor{right:max(.55rem,env(safe-area-inset-right));bottom:max(.55rem,env(safe-area-inset-bottom))}}
+#rex-visitor[data-mode=party]{bottom:max(4.8rem,calc(env(safe-area-inset-bottom) + 4.25rem))}

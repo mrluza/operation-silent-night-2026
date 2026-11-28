@@ -23,7 +23,7 @@ const input = el<HTMLInputElement>('response');
 const operation = el('operation');
 const difficulty = el<HTMLSelectElement>('difficulty');
 const log = el('log');
-if(progress) {scene.reveal(progress);el('count').textContent=String(progress).padStart(2,'0')+' / 05 FRAGMENTOS';}
+if(progress) {scene.reveal(progress);el('count').textContent=String(progress).padStart(2,'0')+' / 05 FRAGMENTOS';el('signal').textContent=progress===5?'TRANSMISIÓN RESTAURADA':'PROGRESO GUARDADO';el('start').textContent='Continuar operación ↗';}
 
 function moveTo(target:HTMLElement) {
   target.focus({preventScroll:true});
