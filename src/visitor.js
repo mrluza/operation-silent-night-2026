@@ -1,4 +1,4 @@
-import { drawRex } from './arcade.js?v=b7e494af34c7';
+import { drawRex } from './arcade.js?v=9af8a5415a50';
 export function initVisitor(button, openArcade, reducedMotion) {
     const ctx = button.querySelector('canvas').getContext('2d');
     let timer = 0, steps = 0, reacting = false;

@@ -1,9 +1,9 @@
-import { buildLabel } from './build-info.mjs?v=b7e494af34c7';
-import { initVisitor } from './visitor.js?v=b7e494af34c7';
-import { initArcade } from './arcade.js?v=b7e494af34c7';
-import { boot, challenges, command, commandName, greeting, isRexCommand, messages, verify } from './mission.mjs?v=b7e494af34c7';
-import { PolarScene } from './scene.js?v=b7e494af34c7';
-import { Sound } from './audio.js?v=b7e494af34c7';
+import { buildLabel } from './build-info.mjs?v=9af8a5415a50';
+import { initVisitor } from './visitor.js?v=9af8a5415a50';
+import { initArcade } from './arcade.js?v=9af8a5415a50';
+import { boot, challenges, command, commandName, greeting, isRexCommand, messages, verify } from './mission.mjs?v=9af8a5415a50';
+import { PolarScene } from './scene.js?v=9af8a5415a50';
+import { Sound } from './audio.js?v=9af8a5415a50';
 const resource = (file)=>typeof embeddedAssets !== 'undefined' && embeddedAssets ? embeddedAssets[file] : './recursos/' + file;
 const el = (id)=>document.getElementById(id);
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,6 +31,8 @@ const log = el('log');
 if (progress) {
     scene.reveal(progress);
     el('count').textContent = String(progress).padStart(2, '0') + ' / 05 FRAGMENTOS';
+    el('signal').textContent = progress === 5 ? 'TRANSMISIÓN RESTAURADA' : 'PROGRESO GUARDADO';
+    el('start').textContent = 'Continuar operación ↗';
 }
 function moveTo(target) {
     target.focus({

@@ -1,4 +1,4 @@
-import { advance, jump, newRun, track } from './rex.mjs?v=b7e494af34c7';
+import { advance, jump, newRun, track } from './rex.mjs?v=9af8a5415a50';
 const sprite = [
     '          RRRRR',
     '         RRRRRRR',
